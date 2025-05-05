@@ -11,12 +11,12 @@ Add the following to your `build.gradle` file:
 ```gradle
 repositories {
     // Your other repositories
-    maven { url 'https://dl.cloudsmith.io/qshTFUucaaD2Gctc/lilbrocodes/commander/maven/' }
+    maven { url 'https://jitpack.io' }
 }
 
 dependencies {
     // Your other dependencies
-    implementation 'org.lilbrocodes:commander:<latest-version>'
+    implementation 'com.github.LilBroCodes:Commander:latest-version'
 }
 ```
 
@@ -28,15 +28,15 @@ Add the following to your `pom.xml` file:
 <repositories>
     <!-- Your other repositories -->
     <repository>
-        <id>cloudsmith</id>
-        <url>https://dl.cloudsmith.io/qshTFUucaaD2Gctc/lilbrocodes/commander/maven/</url>
+        <id>jitpack</id>
+        <url>https://jitpack.io</url>
     </repository>
 </repositories>
 
 <dependencies>
     <!-- Your other dependencies -->
     <dependency>
-        <groupId>org.lilbrocodes</groupId>
+        <groupId>com.github.LilBroCodes</groupId>
         <artifactId>Commander</artifactId>
         <version>latest-version</version>
     </dependency>
