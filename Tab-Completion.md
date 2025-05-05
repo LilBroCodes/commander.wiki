@@ -100,7 +100,7 @@ public class MyPlugin extends JavaPlugin {
 
 ## Tab Completion for Special Parameter Types
 
-By defautl, Commander doesn't provide suggestions. You can provide custom suggestions if needed, but Commander won't on it's own.
+By default, Commander doesn't provide suggestions. You can provide custom suggestions if needed, but Commander won't on it's own. There is one exception for this - for boolean type parameters, Commander automatically adds the "true" and "false" suggestion if you don't provide any.
 
 ## Help Command Tab Completion
 
