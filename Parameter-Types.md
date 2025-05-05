@@ -22,6 +22,7 @@ Commander supports the following parameter types through the `ParameterType` enu
 | `SHORT` | A 16-bit integer | `short` | `123` |
 | `INT` | A 32-bit integer | `int` | `12345` |
 | `LONG` | A 64-bit integer | `long` | `1234567890` |
+| `BOOL` | A simple boolean | `boolean` | `true` |
 
 ## Defining Parameters
 
