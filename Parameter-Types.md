@@ -22,6 +22,8 @@ Commander supports the following parameter types through the `ParameterType` enu
 | `SHORT` | A 16-bit integer | `short` | `123` |
 | `INT` | A 32-bit integer | `int` | `12345` |
 | `LONG` | A 64-bit integer | `long` | `1234567890` |
+| `DOUBLE` | A simple double | `double` | `1234.5678` |
+| `FLOAT` | A simple float | `float` | `1234.5678` |
 | `BOOL` | A simple boolean | `boolean` | `true` |
 
 ## Defining Parameters
@@ -97,6 +99,76 @@ TypedParameter amountParam = new TypedParameter("amount", ParameterType.INT);
 ```
 
 When a user enters a command, Commander will attempt to parse the input as a number. If the parsing fails or the number is out of range for the specified type, Commander will display an error message.
+
+### DOUBLE
+
+The `DOUBLE` type represents a 64-bit floating-point number (`double` in Java). It's useful for precise numeric inputs, such as coordinates, percentages, or rates.
+
+```java
+TypedParameter rateParam = new TypedParameter("rate", ParameterType.DOUBLE);
+```
+
+**Example Input:**
+
+```
+/command 42.75
+```
+
+**Behavior:**
+
+- Accepts decimal numbers using a dot (`.`) as the decimal separator.
+- Rejects non-numeric input with an error message.
+- If the input exceeds the limits of `double`, an error is displayed.
+
+**Parsed Type:** `double`
+
+---
+
+### FLOAT
+
+The `FLOAT` type represents a 32-bit floating-point number (`float` in Java). Use it for less precise numeric inputs where memory or performance efficiency matters slightly more.
+
+```java
+TypedParameter valueParam = new TypedParameter("value", ParameterType.FLOAT);
+```
+
+**Example Input:**
+
+```
+/command 3.14
+```
+
+**Behavior:**
+
+- Accepts decimal numbers using a dot (`.`) as the decimal separator.
+- Less precise than `DOUBLE`.
+- Rejects invalid float input with an error.
+
+**Parsed Type:** `float`
+
+---
+
+### BOOL
+
+The `BOOL` type represents a boolean value (`boolean` in Java). It's ideal for toggle or true/false input.
+
+```java
+TypedParameter enabledParam = new TypedParameter("enabled", ParameterType.BOOL);
+```
+
+**Example Inputs:**
+
+```
+/command true
+/command false
+```
+
+**Behavior:**
+
+- Accepts only `true` or `false` (case-insensitive).
+- Any other input triggers an error.
+- Useful for flags or enabling/disabling
+
 
 ## Parameter Validation
 
